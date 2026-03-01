@@ -100,16 +100,23 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 relative overflow-hidden">
+      <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-primary/5 -z-10" />
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to share your knowledge?</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
-            Join thousands of experts already earning on Wasla. Set your own rates, work on your schedule, and help others succeed.
-          </p>
-          <Button asChild size="lg" className="h-14 px-10 rounded-full text-base shadow-xl hover:-translate-y-1 transition-all">
-            <Link href="/api/login">Join as a Helper</Link>
-          </Button>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto"
+          >
+            <h2 className="text-4xl md:text-6xl font-black mb-8 leading-tight">Ready to share <br/>your knowledge?</h2>
+            <p className="text-xl text-muted-foreground mb-12 font-medium leading-relaxed">
+              Join thousands of experts already earning on Wasla. Set your own rates, work on your schedule, and help others succeed.
+            </p>
+            <Button asChild size="lg" className="h-16 px-12 rounded-[1.5rem] text-lg font-black shadow-2xl shadow-primary/30 hover:shadow-primary/40 hover:-translate-y-1 active:scale-95 transition-all">
+              <Link href="/api/login">Join as a Helper</Link>
+            </Button>
+          </motion.div>
         </div>
       </section>
     </div>

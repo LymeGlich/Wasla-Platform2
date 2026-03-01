@@ -1,7 +1,8 @@
+import { useAuth } from "@/hooks/use-auth";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/hooks/use-auth";
-import { LayoutDashboard, LogIn, LogOut, User, Users } from "lucide-react";
+import { motion } from "framer-motion";
+import { User, LogOut, LayoutDashboard, Settings, Search } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,65 +13,76 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export function Navbar() {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, logoutMutation } = useAuth();
 
   return (
-    <header className="glass shadow-sm shadow-primary/5">
+    <header className="glass shadow-sm shadow-primary/5 sticky top-0 z-50">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-        <div className="flex items-center gap-10">
-          <Link href="/" className="font-black text-3xl tracking-tighter text-gradient">
+        <Link href="/" className="flex items-center gap-2 group">
+          <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center text-primary-foreground shadow-lg shadow-primary/20 group-hover:rotate-6 transition-transform">
+            <span className="font-black text-xl">W</span>
+          </div>
+          <span className="text-2xl font-black tracking-tighter text-gradient">
             Wasla
+          </span>
+        </Link>
+
+        <div className="hidden md:flex items-center gap-10">
+          <Link href="/helpers" className="text-sm font-bold text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+            <Search className="h-4 w-4 group-hover:scale-110 transition-transform" /> Browse Experts
           </Link>
-          <nav className="hidden md:flex gap-8 text-sm font-bold tracking-tight text-muted-foreground/80">
-            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-            <Link href="/helpers" className="hover:text-primary transition-colors">Find Helpers</Link>
-          </nav>
+          {user && (
+            <Link href="/dashboard" className="text-sm font-bold text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
+              <LayoutDashboard className="h-4 w-4 group-hover:scale-110 transition-transform" /> Dashboard
+            </Link>
+          )}
         </div>
 
-        <div className="flex items-center gap-6">
-          {isAuthenticated && user ? (
+        <div className="flex items-center gap-4">
+          {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-12 w-12 rounded-2xl p-0 hover:bg-primary/5 active:scale-95 transition-all">
-                  <Avatar className="h-11 w-11 border-2 border-primary/20 shadow-inner">
-                    <AvatarImage src={user.profileImageUrl || undefined} alt={user.firstName || "User"} />
-                    <AvatarFallback className="bg-primary/10 text-primary font-bold">
-                      {user.firstName?.[0] || user.email?.[0]?.toUpperCase() || "U"}
+                <Button variant="ghost" className="relative h-12 w-12 rounded-2xl border border-border/40 hover:bg-muted p-0 overflow-hidden transition-all active:scale-95">
+                  <Avatar className="h-full w-full rounded-none">
+                    <AvatarImage src={user.profileImageUrl || undefined} />
+                    <AvatarFallback className="bg-primary/5 text-primary font-black">
+                      {user.firstName?.[0]}{user.lastName?.[0]}
                     </AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56" align="end" forceMount>
-                <div className="flex flex-col space-y-1 p-2">
-                  <p className="text-sm font-medium leading-none">{user.firstName} {user.lastName}</p>
-                  <p className="text-xs leading-none text-muted-foreground truncate">{user.email}</p>
+              <DropdownMenuContent align="end" className="w-64 rounded-2xl p-2 shadow-2xl border-border/40 backdrop-blur-xl">
+                <div className="flex items-center gap-3 p-4">
+                  <Avatar className="h-10 w-10 rounded-xl">
+                    <AvatarImage src={user.profileImageUrl || undefined} />
+                    <AvatarFallback className="bg-primary/5 text-primary font-black">
+                      {user.firstName?.[0]}{user.lastName?.[0]}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="flex flex-col">
+                    <span className="font-black text-sm">{user.firstName} {user.lastName}</span>
+                    <span className="text-xs text-muted-foreground font-medium truncate max-w-[140px]">{user.username}</span>
+                  </div>
                 </div>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link href="/dashboard" className="cursor-pointer w-full flex items-center">
-                    <LayoutDashboard className="mr-2 h-4 w-4" />
-                    Dashboard
-                  </Link>
+                <DropdownMenuSeparator className="bg-border/40" />
+                <DropdownMenuItem asChild className="rounded-xl h-11 cursor-pointer focus:bg-primary/5 focus:text-primary font-bold gap-3">
+                  <Link href="/dashboard"><LayoutDashboard className="h-4 w-4" /> Dashboard</Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/profile" className="cursor-pointer w-full flex items-center">
-                    <User className="mr-2 h-4 w-4" />
-                    Profile Settings
-                  </Link>
+                <DropdownMenuItem asChild className="rounded-xl h-11 cursor-pointer focus:bg-primary/5 focus:text-primary font-bold gap-3">
+                  <Link href="/profile"><Settings className="h-4 w-4" /> Settings</Link>
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
+                <DropdownMenuSeparator className="bg-border/40" />
                 <DropdownMenuItem 
-                  className="text-destructive cursor-pointer focus:text-destructive" 
-                  onClick={() => logout()}
+                  className="rounded-xl h-11 cursor-pointer focus:bg-destructive/5 focus:text-destructive font-bold text-destructive gap-3"
+                  onClick={() => logoutMutation.mutate()}
                 >
-                  <LogOut className="mr-2 h-4 w-4" />
-                  Log out
+                  <LogOut className="h-4 w-4" /> Logout
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button onClick={() => window.location.href = '/api/login'} className="rounded-full shadow-lg shadow-primary/20">
-              <LogIn className="mr-2 h-4 w-4" /> Log In
+            <Button asChild className="rounded-2xl h-12 px-8 font-black shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all active:scale-95">
+              <a href="/api/login">Login</a>
             </Button>
           )}
         </div>

@@ -12,7 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { UserCircle } from "lucide-react";
+import { UserCircle, Shield, CreditCard, Bell, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 
 // Frontend specific schema matching backend requirements
 const profileSchema = z.object({
@@ -22,6 +23,7 @@ const profileSchema = z.object({
   bio: z.string().optional(),
   skills: z.string().optional(), // We'll parse this to array
   hourlyRate: z.coerce.number().optional(),
+  profileImageUrl: z.string().optional(),
 });
 
 type ProfileFormValues = z.infer<typeof profileSchema>;
@@ -40,6 +42,7 @@ export default function ProfilePage() {
       bio: "",
       skills: "",
       hourlyRate: 0,
+      profileImageUrl: "",
     },
   });
 
@@ -52,6 +55,7 @@ export default function ProfilePage() {
         bio: user.bio || "",
         skills: user.skills?.join(", ") || "",
         hourlyRate: user.hourlyRate || 0,
+        profileImageUrl: user.profileImageUrl || "",
       });
     }
   }, [user, form]);
@@ -63,18 +67,13 @@ export default function ProfilePage() {
   }
 
   const onSubmit = (data: ProfileFormValues) => {
-    // Transform skills back to array
     const parsedSkills = data.skills 
       ? data.skills.split(",").map(s => s.trim()).filter(Boolean) 
       : [];
 
     updateProfile.mutate({
-      firstName: data.firstName,
-      lastName: data.lastName,
-      userType: data.userType,
-      bio: data.bio,
+      ...data,
       skills: parsedSkills,
-      hourlyRate: data.hourlyRate,
     }, {
       onSuccess: () => {
         toast({ title: "Success", description: "Profile updated successfully!" });
@@ -88,149 +87,175 @@ export default function ProfilePage() {
   const isHelper = form.watch("userType") === "helper";
 
   return (
-    <div className="min-h-screen bg-background/50 py-12">
-      <div className="container mx-auto px-4 max-w-3xl">
-        <div className="flex items-center gap-4 mb-8">
-          <div className="h-16 w-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
-            <UserCircle className="h-8 w-8" />
+    <div className="min-h-screen bg-background/50 pb-20 pt-10">
+      <div className="container mx-auto px-4 max-w-5xl">
+        <header className="mb-12">
+          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
+            <h1 className="text-4xl font-black tracking-tight mb-2">Settings</h1>
+            <p className="text-muted-foreground font-medium">Manage your personal information and platform role.</p>
+          </motion.div>
+        </header>
+
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          <div className="lg:col-span-1 space-y-2">
+            {[
+              { label: "General", icon: UserCircle, active: true },
+              { label: "Security", icon: Shield, active: false },
+              { label: "Payments", icon: CreditCard, active: false },
+              { label: "Notifications", icon: Bell, active: false },
+            ].map((item) => (
+              <Button
+                key={item.label}
+                variant={item.active ? "secondary" : "ghost"}
+                className={`w-full justify-start rounded-xl h-12 px-4 gap-3 font-bold transition-all ${item.active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:text-foreground'}`}
+              >
+                <item.icon className="h-5 w-5" /> {item.label}
+              </Button>
+            ))}
           </div>
-          <div>
-            <h1 className="text-3xl font-bold">Profile Settings</h1>
-            <p className="text-muted-foreground">Manage your personal information and preferences.</p>
+
+          <div className="lg:col-span-3">
+            <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }}>
+              <Card className="rounded-[2.5rem] border-border/40 shadow-xl shadow-primary/5 overflow-hidden bg-card/50 backdrop-blur-sm">
+                <CardHeader className="p-8 pb-0">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Sparkles className="h-6 w-6 text-primary" />
+                    <CardTitle className="text-2xl font-black tracking-tight">Public Profile</CardTitle>
+                  </div>
+                  <CardDescription className="font-medium">This information helps others get to know you.</CardDescription>
+                </CardHeader>
+                <CardContent className="p-8">
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <FormField
+                          control={form.control}
+                          name="firstName"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">First Name</FormLabel>
+                              <FormControl>
+                                <Input {...field} className="rounded-xl h-12 bg-background/50 border-border/80 font-bold" />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="lastName"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">Last Name</FormLabel>
+                              <FormControl>
+                                <Input {...field} className="rounded-xl h-12 bg-background/50 border-border/80 font-bold" />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      <FormField
+                        control={form.control}
+                        name="userType"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">Platform Role</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="rounded-xl h-12 bg-background/50 border-border/80 font-bold">
+                                  <SelectValue placeholder="Select account type" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent className="rounded-xl">
+                                <SelectItem value="seeker">Seeker (Looking for help)</SelectItem>
+                                <SelectItem value="helper">Helper (Providing help)</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="profileImageUrl"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">Avatar URL</FormLabel>
+                            <FormControl>
+                              <Input {...field} placeholder="https://..." className="rounded-xl h-12 bg-background/50 border-border/80 font-bold" />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      {isHelper && (
+                        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-8 p-8 bg-primary/5 rounded-[2rem] border border-primary/10">
+                          <h3 className="font-black text-lg text-primary tracking-tight">Helper Configuration</h3>
+                          <FormField
+                            control={form.control}
+                            name="bio"
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel className="font-black text-[10px] uppercase tracking-widest text-primary/70">Professional Biography</FormLabel>
+                                <FormControl>
+                                  <Textarea {...field} className="rounded-2xl min-h-[120px] bg-background border-border/80 font-medium resize-none p-4" />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <FormField
+                              control={form.control}
+                              name="skills"
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel className="font-black text-[10px] uppercase tracking-widest text-primary/70">Expertise (Comma separated)</FormLabel>
+                                  <FormControl>
+                                    <Input {...field} placeholder="React, Math, Physics" className="rounded-xl h-12 bg-background border-border/80 font-bold" />
+                                  </FormControl>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                            <FormField
+                              control={form.control}
+                              name="hourlyRate"
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormLabel className="font-black text-[10px] uppercase tracking-widest text-primary/70">Rate (EGP/hr)</FormLabel>
+                                  <FormControl>
+                                    <Input type="number" {...field} className="rounded-xl h-12 bg-background border-border/80 font-bold" />
+                                  </FormControl>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                          </div>
+                        </motion.div>
+                      )}
+
+                      <div className="flex justify-end pt-4">
+                        <Button 
+                          type="submit" 
+                          disabled={updateProfile.isPending}
+                          className="rounded-2xl px-10 h-14 font-black text-lg shadow-xl shadow-primary/20 hover:shadow-primary/30 active:scale-95 transition-all"
+                        >
+                          {updateProfile.isPending ? "Saving..." : "Save Changes"}
+                        </Button>
+                      </div>
+                    </form>
+                  </Form>
+                </CardContent>
+              </Card>
+            </motion.div>
           </div>
         </div>
-
-        <Card className="rounded-3xl border-border/50 shadow-sm overflow-hidden">
-          <div className="h-32 bg-gradient-to-r from-primary/20 to-emerald-500/20" />
-          <CardContent className="px-8 pt-8 pb-10">
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <FormField
-                    control={form.control}
-                    name="firstName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>First Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Ahmed" className="rounded-xl bg-muted/20" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="lastName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Last Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Hassan" className="rounded-xl bg-muted/20" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                <FormField
-                  control={form.control}
-                  name="userType"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Account Type</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="rounded-xl bg-muted/20">
-                            <SelectValue placeholder="Select account type" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="seeker">Seeker (Looking for help)</SelectItem>
-                          <SelectItem value="helper">Helper (Providing help)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormDescription>
-                        Helpers appear in the public directory and can receive booking requests.
-                      </FormDescription>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                {isHelper && (
-                  <div className="space-y-8 p-6 bg-secondary/30 rounded-2xl border border-border/50">
-                    <h3 className="font-semibold text-lg flex items-center gap-2">
-                      Helper Details
-                      <span className="text-xs font-normal bg-primary/10 text-primary px-2 py-0.5 rounded-full">Public</span>
-                    </h3>
-                    
-                    <FormField
-                      control={form.control}
-                      name="bio"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Professional Bio</FormLabel>
-                          <FormControl>
-                            <Textarea 
-                              placeholder="Tell seekers about your experience and expertise..." 
-                              className="rounded-xl h-24 bg-background" 
-                              {...field} 
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <FormField
-                        control={form.control}
-                        name="skills"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Skills (Comma separated)</FormLabel>
-                            <FormControl>
-                              <Input placeholder="React, Mathematics, Career Advice" className="rounded-xl bg-background" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="hourlyRate"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Hourly Rate (EGP)</FormLabel>
-                            <FormControl>
-                              <Input type="number" min="0" className="rounded-xl bg-background" {...field} />
-                            </FormControl>
-                            <FormDescription>Your suggested rate for a 60-min session.</FormDescription>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex justify-end pt-4">
-                  <Button 
-                    type="submit" 
-                    disabled={updateProfile.isPending}
-                    className="rounded-xl px-8 h-12 shadow-lg shadow-primary/20 hover:-translate-y-0.5 transition-all"
-                  >
-                    {updateProfile.isPending ? "Saving..." : "Save Changes"}
-                  </Button>
-                </div>
-              </form>
-            </Form>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );
