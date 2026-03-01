@@ -52,53 +52,50 @@ export default function HelpersPage() {
             <p className="text-muted-foreground">Try adjusting your search terms to find more experts.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredHelpers.map((helper, index) => (
               <motion.div 
                 key={helper.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
+                transition={{ duration: 0.5, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
               >
-                <Card className="h-full flex flex-col rounded-3xl overflow-hidden border-border/50 shadow-sm hover:shadow-xl hover:border-primary/20 transition-all duration-300 group">
-                  <CardHeader className="pb-4 pt-6 px-6 relative">
-                    <div className="absolute top-4 right-4 bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                <Card className="h-full flex flex-col rounded-[2.5rem] overflow-hidden border-border/40 shadow-sm hover:shadow-2xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-500 group bg-card/50 backdrop-blur-sm">
+                  <CardHeader className="pb-4 pt-10 px-8 relative">
+                    <div className="absolute top-6 right-6 bg-primary/10 text-primary text-[10px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-primary/20">
                       <Star className="h-3 w-3 fill-current" /> 4.9
                     </div>
-                    <div className="flex items-center gap-4">
-                      <Avatar className="h-16 w-16 border-2 border-background shadow-sm group-hover:scale-105 transition-transform">
+                    <div className="flex flex-col items-center text-center gap-6">
+                      <Avatar className="h-28 w-28 border-4 border-background shadow-xl group-hover:scale-105 transition-all duration-500 ease-out">
                         <AvatarImage src={helper.profileImageUrl || undefined} />
-                        <AvatarFallback className="bg-primary/5 text-primary text-xl">
+                        <AvatarFallback className="bg-primary/5 text-primary text-3xl font-black">
                           {helper.firstName?.[0] || "U"}
                         </AvatarFallback>
                       </Avatar>
-                      <div>
-                        <h3 className="font-bold text-lg leading-tight">{helper.firstName} {helper.lastName}</h3>
-                        <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
-                          <Briefcase className="h-3.5 w-3.5" /> 
+                      <div className="space-y-1">
+                        <h3 className="font-black text-2xl tracking-tight leading-tight">{helper.firstName} {helper.lastName}</h3>
+                        <p className="text-primary font-bold flex items-center justify-center gap-1.5 text-sm">
+                          <Briefcase className="h-4 w-4" /> 
                           {helper.hourlyRate} EGP / hour
                         </p>
                       </div>
                     </div>
                   </CardHeader>
-                  <CardContent className="px-6 flex-1">
-                    <p className="text-sm text-muted-foreground line-clamp-3 mb-4">
+                  <CardContent className="px-8 flex-1 text-center">
+                    <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 mb-8 font-medium">
                       {helper.bio || "No biography provided. This helper is ready to assist you!"}
                     </p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap justify-center gap-2">
                       {helper.skills?.slice(0, 3).map(skill => (
-                        <Badge key={skill} variant="secondary" className="bg-secondary/50 text-secondary-foreground font-medium rounded-md">
+                        <Badge key={skill} variant="secondary" className="bg-primary/5 text-primary/80 border border-primary/10 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-lg">
                           {skill}
                         </Badge>
                       ))}
-                      {(helper.skills?.length || 0) > 3 && (
-                        <Badge variant="outline" className="rounded-md">+{helper.skills!.length - 3}</Badge>
-                      )}
                     </div>
                   </CardContent>
-                  <CardFooter className="px-6 pb-6 pt-4 border-t border-border/30 bg-muted/20">
+                  <CardFooter className="px-8 pb-10 pt-6">
                     <BookingDialog helper={helper}>
-                      <Button className="w-full rounded-xl h-11 bg-foreground text-background hover:bg-primary transition-colors">
+                      <Button className="w-full rounded-2xl h-14 font-black tracking-tight text-lg shadow-xl shadow-primary/10 transition-all active:scale-95">
                         Book Session
                       </Button>
                     </BookingDialog>

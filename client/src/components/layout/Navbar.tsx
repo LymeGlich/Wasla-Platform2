@@ -15,26 +15,26 @@ export function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 glass">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-8">
-          <Link href="/" className="font-bold text-2xl tracking-tighter text-gradient">
+    <header className="glass shadow-sm shadow-primary/5">
+      <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+        <div className="flex items-center gap-10">
+          <Link href="/" className="font-black text-3xl tracking-tighter text-gradient">
             Wasla
           </Link>
-          <nav className="hidden md:flex gap-6 text-sm font-medium text-muted-foreground">
-            <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
-            <Link href="/helpers" className="hover:text-foreground transition-colors">Find Helpers</Link>
+          <nav className="hidden md:flex gap-8 text-sm font-bold tracking-tight text-muted-foreground/80">
+            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+            <Link href="/helpers" className="hover:text-primary transition-colors">Find Helpers</Link>
           </nav>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-6">
           {isAuthenticated && user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-                  <Avatar className="h-10 w-10 border border-primary/20">
+                <Button variant="ghost" className="relative h-12 w-12 rounded-2xl p-0 hover:bg-primary/5 active:scale-95 transition-all">
+                  <Avatar className="h-11 w-11 border-2 border-primary/20 shadow-inner">
                     <AvatarImage src={user.profileImageUrl || undefined} alt={user.firstName || "User"} />
-                    <AvatarFallback className="bg-primary/10 text-primary">
+                    <AvatarFallback className="bg-primary/10 text-primary font-bold">
                       {user.firstName?.[0] || user.email?.[0]?.toUpperCase() || "U"}
                     </AvatarFallback>
                   </Avatar>
