@@ -71,7 +71,7 @@ export default function DashboardPage() {
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >
-      <Card className="rounded-[2rem] overflow-hidden border-border/40 shadow-sm hover:shadow-xl transition-all group hover:border-primary/20 bg-card/50 backdrop-blur-sm">
+      <Card className="premium-card group border-none p-0">
         <CardContent className="p-0 flex flex-col md:flex-row">
           <div className="md:w-48 bg-muted/20 p-8 flex flex-col items-center justify-center text-center border-r border-border/30">
             <div className="h-16 w-16 rounded-2xl bg-white dark:bg-zinc-900 shadow-sm flex flex-col items-center justify-center mb-2">

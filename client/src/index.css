@@ -117,8 +117,25 @@
   }
 
   .hover-elevate {
-    @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10 hover:border-primary/30;
+    @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:border-primary/30;
     transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .premium-card {
+    @apply relative overflow-hidden bg-[#F8F7F4] border-[1px] border-[#1F2A44]/10 rounded-[2rem] p-8 transition-all duration-500 shadow-[0_10px_30px_rgba(0,0,0,0.05)];
+  }
+
+  .premium-card:hover {
+    @apply shadow-[0_20px_50px_rgba(0,0,0,0.1)] -translate-y-2 border-primary/30;
+  }
+
+  .premium-card::before {
+    content: '';
+    @apply absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-25deg] transition-all duration-700 pointer-events-none;
+  }
+
+  .premium-card:hover::before {
+    @apply left-[100%];
   }
 
   .animate-blob {

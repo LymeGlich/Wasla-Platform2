@@ -83,8 +83,8 @@ export default function HelpersPage() {
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.5, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
               >
-                <Card className="h-full flex flex-col rounded-[2.5rem] overflow-hidden border-border/40 shadow-sm hover:shadow-2xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-500 group bg-card/50 backdrop-blur-sm">
-                  <CardHeader className="pb-4 pt-10 px-8 relative">
+                <Card className="premium-card group h-full flex flex-col border-none">
+                  <CardHeader className="pb-4 pt-2 px-0 relative bg-transparent">
                     <div className="absolute top-6 right-6 bg-primary/10 text-primary text-[10px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-primary/20">
                       <Star className="h-3 w-3 fill-current" /> 4.9
                     </div>
@@ -104,7 +104,7 @@ export default function HelpersPage() {
                       </div>
                     </div>
                   </CardHeader>
-                  <CardContent className="px-8 flex-1 text-center">
+                  <CardContent className="px-0 flex-1 text-center">
                     <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 mb-8 font-medium italic">
                       "{helper.bio || "No biography provided. This helper is ready to assist you!"}"
                     </p>
@@ -116,7 +116,7 @@ export default function HelpersPage() {
                       ))}
                     </div>
                   </CardContent>
-                  <CardFooter className="px-8 pb-10 pt-6">
+                  <CardFooter className="px-0 pb-2 pt-6">
                     <BookingDialog helper={helper}>
                       <Button className="w-full rounded-2xl h-14 font-black tracking-tight text-lg shadow-xl shadow-primary/10 transition-all active:scale-95 group-hover:-translate-y-1">
                         Book Session <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
