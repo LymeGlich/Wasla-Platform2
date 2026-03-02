@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { UserCircle, Shield, CreditCard, Bell, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
+import { useI18n } from "@/lib/i18n";
 
 // Frontend specific schema matching backend requirements
 const profileSchema = z.object({
@@ -32,6 +33,7 @@ export default function ProfilePage() {
   const { user, isLoading } = useAuth();
   const updateProfile = useUpdateProfile();
   const { toast } = useToast();
+  const { t } = useI18n();
 
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
@@ -76,7 +78,7 @@ export default function ProfilePage() {
       skills: parsedSkills,
     }, {
       onSuccess: () => {
-        toast({ title: "Success", description: "Profile updated successfully!" });
+        toast({ title: "Success", description: t('profile.success') });
       },
       onError: (error) => {
         toast({ title: "Error", description: error.message, variant: "destructive" });
@@ -91,18 +93,18 @@ export default function ProfilePage() {
       <div className="container mx-auto px-4 max-w-5xl">
         <header className="mb-12">
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-            <h1 className="text-4xl font-black tracking-tight mb-2">Settings</h1>
-            <p className="text-muted-foreground font-medium">Manage your personal information and platform role.</p>
+            <h1 className="text-4xl font-black tracking-tight mb-2">{t('profile.title')}</h1>
+            <p className="text-muted-foreground font-medium">{t('profile.subtitle')}</p>
           </motion.div>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           <div className="lg:col-span-1 space-y-2">
             {[
-              { label: "General", icon: UserCircle, active: true },
-              { label: "Security", icon: Shield, active: false },
-              { label: "Payments", icon: CreditCard, active: false },
-              { label: "Notifications", icon: Bell, active: false },
+              { label: t('profile.general'), icon: UserCircle, active: true },
+              { label: t('profile.security'), icon: Shield, active: false },
+              { label: t('profile.payments'), icon: CreditCard, active: false },
+              { label: t('profile.notifications'), icon: Bell, active: false },
             ].map((item) => (
               <Button
                 key={item.label}
@@ -120,9 +122,9 @@ export default function ProfilePage() {
                 <CardHeader className="p-8 pb-0">
                   <div className="flex items-center gap-3 mb-2">
                     <Sparkles className="h-6 w-6 text-primary" />
-                    <CardTitle className="text-2xl font-black tracking-tight">Public Profile</CardTitle>
+                    <CardTitle className="text-2xl font-black tracking-tight">{t('profile.publicProfile')}</CardTitle>
                   </div>
-                  <CardDescription className="font-medium">This information helps others get to know you.</CardDescription>
+                  <CardDescription className="font-medium">{t('profile.profileDesc')}</CardDescription>
                 </CardHeader>
                 <CardContent className="p-8">
                   <Form {...form}>
@@ -133,7 +135,7 @@ export default function ProfilePage() {
                           name="firstName"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">First Name</FormLabel>
+                              <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">{t('profile.firstName')}</FormLabel>
                               <FormControl>
                                 <Input {...field} className="rounded-xl h-12 bg-background/50 border-border/80 font-bold" />
                               </FormControl>
@@ -146,7 +148,7 @@ export default function ProfilePage() {
                           name="lastName"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">Last Name</FormLabel>
+                              <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">{t('profile.lastName')}</FormLabel>
                               <FormControl>
                                 <Input {...field} className="rounded-xl h-12 bg-background/50 border-border/80 font-bold" />
                               </FormControl>
@@ -161,7 +163,7 @@ export default function ProfilePage() {
                         name="userType"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">Platform Role</FormLabel>
+                            <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">{t('profile.role')}</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="rounded-xl h-12 bg-background/50 border-border/80 font-bold">
@@ -169,8 +171,8 @@ export default function ProfilePage() {
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent className="rounded-xl">
-                                <SelectItem value="seeker">Seeker (Looking for help)</SelectItem>
-                                <SelectItem value="helper">Helper (Providing help)</SelectItem>
+                                <SelectItem value="seeker">{t('profile.seeker')}</SelectItem>
+                                <SelectItem value="helper">{t('profile.helper')}</SelectItem>
                               </SelectContent>
                             </Select>
                             <FormMessage />
@@ -183,7 +185,7 @@ export default function ProfilePage() {
                         name="profileImageUrl"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">Avatar URL</FormLabel>
+                            <FormLabel className="font-black text-[10px] uppercase tracking-widest text-muted-foreground">{t('profile.avatar')}</FormLabel>
                             <FormControl>
                               <Input {...field} placeholder="https://..." className="rounded-xl h-12 bg-background/50 border-border/80 font-bold" />
                             </FormControl>
@@ -194,13 +196,13 @@ export default function ProfilePage() {
 
                       {isHelper && (
                         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-8 p-8 bg-primary/5 rounded-[2rem] border border-primary/10">
-                          <h3 className="font-black text-lg text-primary tracking-tight">Helper Configuration</h3>
+                          <h3 className="font-black text-lg text-primary tracking-tight">{t('profile.helperConfig')}</h3>
                           <FormField
                             control={form.control}
                             name="bio"
                             render={({ field }) => (
                               <FormItem>
-                                <FormLabel className="font-black text-[10px] uppercase tracking-widest text-primary/70">Professional Biography</FormLabel>
+                                <FormLabel className="font-black text-[10px] uppercase tracking-widest text-primary/70">{t('profile.bio')}</FormLabel>
                                 <FormControl>
                                   <Textarea {...field} className="rounded-2xl min-h-[120px] bg-background border-border/80 font-medium resize-none p-4" />
                                 </FormControl>
@@ -215,7 +217,7 @@ export default function ProfilePage() {
                               name="skills"
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel className="font-black text-[10px] uppercase tracking-widest text-primary/70">Expertise (Comma separated)</FormLabel>
+                                  <FormLabel className="font-black text-[10px] uppercase tracking-widest text-primary/70">{t('profile.expertise')}</FormLabel>
                                   <FormControl>
                                     <Input {...field} placeholder="React, Math, Physics" className="rounded-xl h-12 bg-background border-border/80 font-bold" />
                                   </FormControl>
@@ -228,7 +230,7 @@ export default function ProfilePage() {
                               name="hourlyRate"
                               render={({ field }) => (
                                 <FormItem>
-                                  <FormLabel className="font-black text-[10px] uppercase tracking-widest text-primary/70">Rate (EGP/hr)</FormLabel>
+                                  <FormLabel className="font-black text-[10px] uppercase tracking-widest text-primary/70">{t('profile.rate')}</FormLabel>
                                   <FormControl>
                                     <Input type="number" {...field} className="rounded-xl h-12 bg-background border-border/80 font-bold" />
                                   </FormControl>
@@ -246,7 +248,7 @@ export default function ProfilePage() {
                           disabled={updateProfile.isPending}
                           className="rounded-2xl px-10 h-14 font-black text-lg shadow-xl shadow-primary/20 hover:shadow-primary/30 active:scale-95 transition-all"
                         >
-                          {updateProfile.isPending ? "Saving..." : "Save Changes"}
+                          {updateProfile.isPending ? t('profile.saving') : t('profile.save')}
                         </Button>
                       </div>
                     </form>

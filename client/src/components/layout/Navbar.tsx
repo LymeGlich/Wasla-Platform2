@@ -2,7 +2,8 @@ import { useAuth } from "@/hooks/use-auth";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { User, LogOut, LayoutDashboard, Settings, Search } from "lucide-react";
+import { User, LogOut, LayoutDashboard, Settings, Search, Languages } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,6 +15,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export function Navbar() {
   const { user, logoutMutation } = useAuth();
+  const { lang, setLang, t } = useI18n();
 
   return (
     <header className="glass shadow-sm shadow-primary/5 sticky top-0 z-50">
@@ -29,16 +31,25 @@ export function Navbar() {
 
         <div className="hidden md:flex items-center gap-10">
           <Link href="/helpers" className="text-sm font-bold text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
-            <Search className="h-4 w-4 group-hover:scale-110 transition-transform" /> Browse Experts
+            <Search className="h-4 w-4 group-hover:scale-110 transition-transform" /> {t('nav.browse')}
           </Link>
           {user && (
             <Link href="/dashboard" className="text-sm font-bold text-muted-foreground hover:text-primary transition-colors flex items-center gap-2 group">
-              <LayoutDashboard className="h-4 w-4 group-hover:scale-110 transition-transform" /> Dashboard
+              <LayoutDashboard className="h-4 w-4 group-hover:scale-110 transition-transform" /> {t('nav.dashboard')}
             </Link>
           )}
         </div>
 
         <div className="flex items-center gap-4">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
+            className="rounded-xl hover:bg-primary/5"
+          >
+            <Languages className="h-5 w-5" />
+          </Button>
+
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -66,23 +77,23 @@ export function Navbar() {
                 </div>
                 <DropdownMenuSeparator className="bg-border/40" />
                 <DropdownMenuItem asChild className="rounded-xl h-11 cursor-pointer focus:bg-primary/5 focus:text-primary font-bold gap-3">
-                  <Link href="/dashboard"><LayoutDashboard className="h-4 w-4" /> Dashboard</Link>
+                  <Link href="/dashboard"><LayoutDashboard className="h-4 w-4" /> {t('nav.dashboard')}</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="rounded-xl h-11 cursor-pointer focus:bg-primary/5 focus:text-primary font-bold gap-3">
-                  <Link href="/profile"><Settings className="h-4 w-4" /> Settings</Link>
+                  <Link href="/profile"><Settings className="h-4 w-4" /> {t('nav.settings')}</Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator className="bg-border/40" />
                 <DropdownMenuItem 
                   className="rounded-xl h-11 cursor-pointer focus:bg-destructive/5 focus:text-destructive font-bold text-destructive gap-3"
                   onClick={() => logoutMutation.mutate()}
                 >
-                  <LogOut className="h-4 w-4" /> Logout
+                  <LogOut className="h-4 w-4" /> {t('nav.logout')}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <Button asChild className="rounded-2xl h-12 px-8 font-black shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all active:scale-95">
-              <a href="/api/login">Login</a>
+              <a href="/api/login">{t('nav.login')}</a>
             </Button>
           )}
         </div>

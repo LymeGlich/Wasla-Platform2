@@ -3,6 +3,7 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { I18nProvider, useI18n } from "@/lib/i18n";
 import NotFound from "@/pages/not-found";
 
 import { Navbar } from "@/components/layout/Navbar";
@@ -12,6 +13,7 @@ import DashboardPage from "@/pages/dashboard";
 import ProfilePage from "@/pages/profile";
 
 function Router() {
+  const { t } = useI18n();
   return (
     <div className="min-h-screen flex flex-col flex-1">
       <Navbar />
@@ -32,17 +34,17 @@ function Router() {
                 Wasla
               </Link>
               <p className="text-muted-foreground text-sm max-w-xs text-center md:text-left font-medium">
-                The MENA region's leading micro-assistance platform for verified local expertise.
+                {t('footer.desc')}
               </p>
             </div>
             <div className="flex gap-10 text-sm font-bold text-muted-foreground/80">
-              <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-              <Link href="/helpers" className="hover:text-primary transition-colors">Find Helpers</Link>
-              <Link href="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
+              <Link href="/" className="hover:text-primary transition-colors">{t('footer.home')}</Link>
+              <Link href="/helpers" className="hover:text-primary transition-colors">{t('footer.find')}</Link>
+              <Link href="/dashboard" className="hover:text-primary transition-colors">{t('footer.dashboard')}</Link>
             </div>
           </div>
           <div className="mt-12 pt-8 border-t border-border/40 text-center text-muted-foreground text-xs font-medium">
-            <p>© {new Date().getFullYear()} Wasla Platform. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Wasla Platform. {t('footer.rights')}</p>
           </div>
         </div>
       </footer>
@@ -53,10 +55,12 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Router />
-        <Toaster />
-      </TooltipProvider>
+      <I18nProvider>
+        <TooltipProvider>
+          <Router />
+          <Toaster />
+        </TooltipProvider>
+      </I18nProvider>
     </QueryClientProvider>
   );
 }

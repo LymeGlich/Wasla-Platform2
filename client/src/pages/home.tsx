@@ -2,8 +2,11 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Globe, Shield, Zap } from "lucide-react";
 import { motion } from "framer-motion";
+import { useI18n } from "@/lib/i18n";
 
 export default function HomePage() {
+  const { t, isRtl } = useI18n();
+
   return (
     <div className="flex flex-col min-h-screen selection:bg-primary/20">
       {/* Hero Section */}
@@ -26,27 +29,26 @@ export default function HomePage() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
-              Empowering the MENA region
+              {t('hero.badge')}
             </div>
             
             <h1 className="text-6xl md:text-8xl font-black tracking-tight text-foreground leading-[1.1]">
-              Your Bridge to <br /><span className="text-gradient">Local Expertise</span>
+              {t('hero.title')} <br /><span className="text-gradient">{t('hero.titleAccent')}</span>
             </h1>
             
             <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed font-medium">
-              Wasla connects seekers with verified local experts for micro-assistance. 
-              Find the right expert in minutes.
+              {t('hero.subtitle')}
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-6">
               <Button asChild size="lg" className="h-16 px-10 rounded-2xl text-lg font-bold shadow-2xl shadow-primary/30 hover:shadow-primary/40 transition-all hover:-translate-y-1 active:scale-95">
                 <Link href="/helpers">
-                  Find a Helper <ArrowRight className="ml-2 h-6 w-6" />
+                  {t('hero.find')} <ArrowRight className={`ml-2 h-6 w-6 ${isRtl ? 'rotate-180' : ''}`} />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-16 px-10 rounded-2xl text-lg font-bold bg-background/50 backdrop-blur-md border-border/80 hover:bg-background/80 transition-all hover:-translate-y-1 active:scale-95">
                 <Link href="/profile">
-                  Become a Helper
+                  {t('hero.become')}
                 </Link>
               </Button>
             </div>
@@ -58,8 +60,8 @@ export default function HomePage() {
       <section className="py-32 bg-secondary/30 relative">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl font-black mb-6">Why Choose Wasla?</h2>
-            <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-medium">We provide a secure, localized, and efficient platform for knowledge exchange and micro-assistance.</p>
+            <h2 className="text-4xl md:text-5xl font-black mb-6">{t('features.title')}</h2>
+            <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-medium">{t('features.subtitle')}</p>
           </div>
           
           <div className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
@@ -70,8 +72,8 @@ export default function HomePage() {
               <div className="h-16 w-16 rounded-3xl bg-primary/10 text-primary flex items-center justify-center mb-8 shadow-inner">
                 <Shield className="h-8 w-8" />
               </div>
-              <h3 className="text-2xl font-black mb-4">Verified Experts</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">Every helper undergoes identity verification, ensuring a safe and trustworthy environment for your sessions.</p>
+              <h3 className="text-2xl font-black mb-4">{t('features.verified.title')}</h3>
+              <p className="text-muted-foreground text-lg leading-relaxed">{t('features.verified.desc')}</p>
             </motion.div>
             
             <motion.div 
@@ -81,8 +83,8 @@ export default function HomePage() {
               <div className="h-16 w-16 rounded-3xl bg-blue-500/10 text-blue-500 flex items-center justify-center mb-8 shadow-inner">
                 <Globe className="h-8 w-8" />
               </div>
-              <h3 className="text-2xl font-black mb-4">Localized Platform</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">Built for the Egyptian market with support for local payment methods, Arabic language, and cultural nuances.</p>
+              <h3 className="text-2xl font-black mb-4">{t('features.localized.title')}</h3>
+              <p className="text-muted-foreground text-lg leading-relaxed">{t('features.localized.desc')}</p>
             </motion.div>
             
             <motion.div 
@@ -92,8 +94,8 @@ export default function HomePage() {
               <div className="h-16 w-16 rounded-3xl bg-amber-500/10 text-amber-500 flex items-center justify-center mb-8 shadow-inner">
                 <Zap className="h-8 w-8" />
               </div>
-              <h3 className="text-2xl font-black mb-4">Instant Booking</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">Find an expert, choose a time, and book instantly. Get the help you need precisely when you need it.</p>
+              <h3 className="text-2xl font-black mb-4">{t('features.instant.title')}</h3>
+              <p className="text-muted-foreground text-lg leading-relaxed">{t('features.instant.desc')}</p>
             </motion.div>
           </div>
         </div>
@@ -109,12 +111,12 @@ export default function HomePage() {
             viewport={{ once: true }}
             className="max-w-3xl mx-auto"
           >
-            <h2 className="text-4xl md:text-6xl font-black mb-8 leading-tight">Ready to share <br/>your knowledge?</h2>
+            <h2 className="text-4xl md:text-6xl font-black mb-8 leading-tight">{t('cta.title')}</h2>
             <p className="text-xl text-muted-foreground mb-12 font-medium leading-relaxed">
-              Join thousands of experts already earning on Wasla. Set your own rates, work on your schedule, and help others succeed.
+              {t('cta.subtitle')}
             </p>
             <Button asChild size="lg" className="h-16 px-12 rounded-[1.5rem] text-lg font-black shadow-2xl shadow-primary/30 hover:shadow-primary/40 hover:-translate-y-1 active:scale-95 transition-all">
-              <Link href="/api/login">Join as a Helper</Link>
+              <Link href="/api/login">{t('cta.button')}</Link>
             </Button>
           </motion.div>
         </div>

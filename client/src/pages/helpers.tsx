@@ -9,10 +9,12 @@ import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { LoadingScreen } from "@/components/ui/loading-screen";
+import { useI18n } from "@/lib/i18n";
 
 export default function HelpersPage() {
   const { data: helpers, isLoading } = useHelpers();
   const [searchTerm, setSearchTerm] = useState("");
+  const { t, isRtl } = useI18n();
 
   if (isLoading) return <LoadingScreen />;
 
@@ -30,7 +32,7 @@ export default function HelpersPage() {
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary font-black text-[10px] uppercase tracking-[0.2em] border border-primary/20"
           >
-            <Sparkles className="h-3 w-3" /> Expert Directory
+            <Sparkles className="h-3 w-3" /> {t('helpers.verified')}
           </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
@@ -38,7 +40,7 @@ export default function HelpersPage() {
             transition={{ delay: 0.1 }}
             className="text-5xl md:text-6xl font-black tracking-tighter leading-tight"
           >
-            Find the Perfect <span className="text-gradient">Local Expert</span>
+            {t('helpers.title')} <span className="text-gradient">{t('helpers.titleAccent')}</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -46,7 +48,7 @@ export default function HelpersPage() {
             transition={{ delay: 0.2 }}
             className="text-xl text-muted-foreground font-medium"
           >
-            Connect with verified professionals for personalized 1-on-1 micro-assistance sessions.
+            {t('helpers.subtitle')}
           </motion.p>
         </header>
 
@@ -58,16 +60,16 @@ export default function HelpersPage() {
           className="flex flex-col md:flex-row gap-4 mb-16 max-w-4xl mx-auto p-2 bg-card rounded-[2rem] shadow-xl shadow-primary/5 border border-border/40"
         >
           <div className="relative flex-1">
-            <Search className="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Search className={`absolute ${isRtl ? 'right-6' : 'left-6'} top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground`} />
             <Input 
-              placeholder="Search by name, skill, or expertise..." 
-              className="h-16 pl-14 pr-6 rounded-[1.5rem] border-none bg-transparent text-lg font-medium focus-visible:ring-0"
+              placeholder={t('helpers.search')} 
+              className={`h-16 ${isRtl ? 'pr-14 pl-6' : 'pl-14 pr-6'} rounded-[1.5rem] border-none bg-transparent text-lg font-medium focus-visible:ring-0`}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           <Button className="h-16 px-10 rounded-[1.5rem] font-black text-lg gap-3 shadow-lg shadow-primary/20">
-            <Filter className="h-5 w-5" /> Filter
+            <Filter className="h-5 w-5" /> {t('helpers.filter')}
           </Button>
         </motion.div>
 
@@ -119,7 +121,7 @@ export default function HelpersPage() {
                   <CardFooter className="px-0 pb-2 pt-6">
                     <BookingDialog helper={helper}>
                       <Button className="w-full rounded-2xl h-14 font-black tracking-tight text-lg shadow-xl shadow-primary/10 transition-all active:scale-95 group-hover:-translate-y-1">
-                        Book Session <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                        {t('helpers.profile')} <ArrowRight className={`ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform ${isRtl ? 'rotate-180' : ''}`} />
                       </Button>
                     </BookingDialog>
                   </CardFooter>
@@ -134,8 +136,8 @@ export default function HelpersPage() {
             <div className="bg-muted h-24 w-24 rounded-full flex items-center justify-center mx-auto mb-8">
               <Search className="h-10 w-10 text-muted-foreground" />
             </div>
-            <h3 className="text-2xl font-black mb-2">No experts found</h3>
-            <p className="text-muted-foreground font-medium italic">Try adjusting your search or filters to find what you're looking for.</p>
+            <h3 className="text-2xl font-black mb-2">{t('helpers.noResults')}</h3>
+            <p className="text-muted-foreground font-medium italic">{t('helpers.noResultsDesc')}</p>
           </div>
         )}
       </div>
