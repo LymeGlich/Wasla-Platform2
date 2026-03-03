@@ -6,40 +6,40 @@
 
 @layer base {
   :root {
-    --background: 48 10% 96%; /* #F8F7F4 - 60% */
-    --foreground: 223 37% 19%; /* #1F2A44 - 30% */
+    --background: 145 25% 97%; /* #F5F8F6 - 60% (Light Mint) */
+    --foreground: 162 45% 15%; /* #152C26 - 30% (Deep Forest Green) */
 
-    --card: 48 10% 96%;
-    --card-foreground: 223 37% 19%;
-    --card-border: 223 37% 19% / 0.1;
+    --card: 145 25% 97%;
+    --card-foreground: 162 45% 15%;
+    --card-border: 162 45% 15% / 0.1;
 
-    --popover: 48 10% 96%;
-    --popover-foreground: 223 37% 19%;
-    --popover-border: 223 37% 19% / 0.1;
+    --popover: 145 25% 97%;
+    --popover-foreground: 162 45% 15%;
+    --popover-border: 162 45% 15% / 0.1;
 
-    --primary: 151 62% 44%; /* #2BB673 - 10% */
-    --primary-foreground: 48 10% 96%;
-    --primary-border: 151 62% 35%;
+    --primary: 158 65% 38%; /* #22A07E - 10% (Emerald Green) */
+    --primary-foreground: 145 25% 97%;
+    --primary-border: 158 65% 30%;
 
-    --secondary: 223 37% 19%;
-    --secondary-foreground: 48 10% 96%;
-    --secondary-border: 223 37% 15%;
+    --secondary: 162 45% 15%;
+    --secondary-foreground: 145 25% 97%;
+    --secondary-border: 162 45% 10%;
 
-    --muted: 223 15% 90%;
-    --muted-foreground: 223 20% 40%;
-    --muted-border: 223 15% 85%;
+    --muted: 150 20% 92%;
+    --muted-foreground: 162 30% 35%;
+    --muted-border: 150 20% 88%;
 
-    --accent: 151 62% 44%;
-    --accent-foreground: 48 10% 96%;
-    --accent-border: 151 62% 35%;
+    --accent: 158 65% 38%;
+    --accent-foreground: 145 25% 97%;
+    --accent-border: 158 65% 30%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 48 10% 96%;
+    --destructive-foreground: 145 25% 97%;
     --destructive-border: 0 84.2% 55%;
 
-    --border: 223 37% 19% / 0.1;
-    --input: 223 37% 19% / 0.1;
-    --ring: 151 62% 44%;
+    --border: 162 45% 15% / 0.1;
+    --input: 162 45% 15% / 0.1;
+    --ring: 158 65% 38%;
 
     --radius: 0.75rem;
     --font-sans: 'Plus Jakarta Sans', 'Cairo', sans-serif;
@@ -122,7 +122,7 @@
   }
 
   .premium-card {
-    @apply relative overflow-hidden bg-[#F8F7F4] border-[1px] border-[#1F2A44]/10 rounded-[2rem] p-8 transition-all duration-500 shadow-[0_10px_30px_rgba(0,0,0,0.05)];
+    @apply relative overflow-hidden bg-background border-[1px] border-foreground/10 rounded-[2rem] p-8 transition-all duration-500 shadow-[0_10px_30px_rgba(0,0,0,0.05)];
   }
 
   .premium-card:hover {
