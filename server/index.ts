@@ -21,6 +21,14 @@ app.use(
   }),
 );
 
+// Error handling for malformed JSON
+app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
+  if (err instanceof SyntaxError && "body" in err) {
+    return res.status(400).json({ message: "Malformed JSON payload" });
+  }
+  next(err);
+});
+
 app.use(express.urlencoded({ extended: false }));
 
 export function log(message: string, source = "express") {

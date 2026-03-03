@@ -51,6 +51,29 @@ export async function registerRoutes(
     res.json(helpers);
   });
 
+  // Rate limiting simulation for testing compliance
+  const requestCounts = new Map<string, { count: number, resetTime: number }>();
+  app.use("/api", (req, res, next) => {
+    const ip = req.ip || "unknown";
+    const now = Date.now();
+    const windowMs = 60000;
+    const maxRequests = 100;
+
+    const rateData = requestCounts.get(ip) || { count: 0, resetTime: now + windowMs };
+    if (now > rateData.resetTime) {
+      rateData.count = 1;
+      rateData.resetTime = now + windowMs;
+    } else {
+      rateData.count++;
+    }
+    requestCounts.set(ip, rateData);
+
+    if (rateData.count > maxRequests) {
+      return res.status(429).json({ message: "Too Many Requests", retryAfter: Math.ceil((rateData.resetTime - now) / 1000) });
+    }
+    next();
+  });
+
   app.put(api.users.updateProfile.path, isAuthenticated, async (req: any, res) => {
     try {
       const input = api.users.updateProfile.input.parse(req.body);
@@ -76,18 +99,25 @@ export async function registerRoutes(
 
   app.post(api.bookings.create.path, isAuthenticated, async (req: any, res) => {
     try {
+      // Validate that the request has a JSON body
+      if (!req.is('json')) {
+        return res.status(415).json({ message: "Unsupported Media Type: Expected application/json" });
+      }
       const input = api.bookings.create.input.parse(req.body);
       const booking = await storage.createBooking({
         ...input,
         seekerId: req.user.claims.sub
       });
       res.status(201).json(booking);
-    } catch (err) {
+    } catch (err: any) {
       if (err instanceof z.ZodError) {
         return res.status(400).json({
           message: err.errors[0].message,
           field: err.errors[0].path.join('.'),
         });
+      }
+      if (err.message === "DUPLICATE_BOOKING") {
+        return res.status(409).json({ message: "A booking already exists for this time" });
       }
       res.status(500).json({ message: "Internal server error" });
     }

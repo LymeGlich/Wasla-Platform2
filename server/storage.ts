@@ -38,6 +38,20 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createBooking(booking: InsertBooking): Promise<Booking> {
+    // Check for duplicate booking (same seeker, helper, and start time)
+    const [existing] = await db
+      .select()
+      .from(bookings)
+      .where(
+        eq(bookings.seekerId, booking.seekerId) && 
+        eq(bookings.helperId, booking.helperId) && 
+        eq(bookings.scheduledStart, booking.scheduledStart)
+      );
+    
+    if (existing) {
+      throw new Error("DUPLICATE_BOOKING");
+    }
+
     const [newBooking] = await db.insert(bookings).values(booking).returning();
     return newBooking;
   }
