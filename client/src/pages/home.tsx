@@ -57,8 +57,13 @@ export default function HomePage() {
       </section>
 
       {/* Features */}
-      <section className="py-32 bg-secondary/30 relative">
-        <div className="container mx-auto px-4">
+      <section className="py-32 bg-secondary/30 relative overflow-hidden">
+        <div className="absolute inset-0 -z-10 opacity-30">
+          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[100px] animate-blob" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-emerald-500/20 rounded-full blur-[100px] animate-blob animation-delay-2000" />
+          <div className="absolute top-[20%] right-[10%] w-[30%] h-[30%] bg-teal-500/10 rounded-full blur-[80px] animate-blob animation-delay-4000" />
+        </div>
+        <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-20">
             <h2 className="text-4xl md:text-5xl font-black mb-6">{t('features.title')}</h2>
             <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-medium">{t('features.subtitle')}</p>
