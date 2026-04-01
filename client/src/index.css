@@ -165,4 +165,113 @@
   .depth-layer-3 {
     @apply shadow-lg border border-border/80 bg-card/90 backdrop-blur-md;
   }
+
+  .modern-card {
+    perspective: 1000px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2rem;
+    background: linear-gradient(135deg, rgb(34, 160, 126) 0%, rgb(22, 180, 140) 100%);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: rgba(22, 160, 126, 0.3) 0px 25px 25px -5px;
+  }
+
+  .modern-card:hover {
+    transform: rotateX(5deg) rotateY(5deg);
+    box-shadow: rgba(22, 160, 126, 0.5) 0px 30px 40px -10px;
+  }
+
+  .modern-card-glass {
+    position: absolute;
+    inset: 8px;
+    border-radius: 1.75rem;
+    border-top-right-radius: 100%;
+    background: linear-gradient(0deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.5) 100%);
+    backdrop-filter: blur(5px);
+    border-left: 1px solid rgba(255, 255, 255, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .modern-card-logo {
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 2;
+  }
+
+  .modern-card-circle {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(255, 249, 203, 0.15);
+    backdrop-filter: blur(5px);
+    box-shadow: rgba(100, 100, 111, 0.2) -10px 10px 20px 0px;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    right: 8px;
+    top: 8px;
+  }
+
+  .modern-card:hover .modern-card-circle {
+    transform: translate3d(0, 0, 30px);
+  }
+
+  .modern-card-content {
+    position: relative;
+    z-index: 3;
+    padding: 2.5rem 2rem 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modern-card-title {
+    display: block;
+    color: white;
+    font-weight: 900;
+    font-size: 1.25rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .modern-card-text {
+    display: block;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.875rem;
+    margin-top: 1rem;
+    line-height: 1.5;
+    flex-grow: 1;
+  }
+
+  .modern-card-bottom {
+    position: relative;
+    z-index: 3;
+    padding: 1rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+
+  .modern-card-button {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    color: rgb(22, 160, 126);
+    padding: 0.75rem 1.5rem;
+    border-radius: 1.5rem;
+    font-weight: bold;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: rgba(22, 160, 126, 0.3) 0px 7px 5px -5px;
+  }
+
+  .modern-card-button:hover {
+    transform: translateY(-2px);
+    box-shadow: rgba(22, 160, 126, 0.5) 0px 10px 10px -5px;
+  }
+
+  .modern-card-button:active {
+    transform: scale(0.95);
+  }
 }

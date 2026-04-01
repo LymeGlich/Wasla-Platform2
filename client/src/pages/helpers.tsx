@@ -1,10 +1,8 @@
 import { useHelpers } from "@/hooks/use-users";
 import { BookingDialog } from "@/components/booking-dialog";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { Star, Clock, Briefcase, Search, Filter, Sparkles, ArrowRight } from "lucide-react";
+import { Star, Search, Filter, Sparkles } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -85,47 +83,56 @@ export default function HelpersPage() {
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.5, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
               >
-                <Card className="premium-card group h-full flex flex-col border-none">
-                  <CardHeader className="pb-4 pt-2 px-0 relative bg-transparent">
-                    <div className="absolute top-6 right-6 bg-primary/10 text-primary text-[10px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-primary/20">
-                      <Star className="h-3 w-3 fill-current" /> 4.9
-                    </div>
-                    <div className="flex flex-col items-center text-center gap-6">
-                      <Avatar className="h-28 w-28 border-4 border-background shadow-xl group-hover:scale-105 transition-all duration-500 ease-out rounded-[1.5rem]">
+                <div className="modern-card h-full group">
+                  <div className="modern-card-glass" />
+                  <div className="modern-card-logo">
+                    <div className="modern-card-circle" style={{ width: '170px' }} />
+                    <div className="modern-card-circle" style={{ width: '140px', right: '10px', top: '10px' }} />
+                    <div className="modern-card-circle" style={{ width: '110px', right: '17px', top: '17px' }} />
+                    <div className="modern-card-circle" style={{ width: '80px', right: '23px', top: '23px' }} />
+                  </div>
+                  
+                  <div className="modern-card-content">
+                    <div className="flex flex-col items-center text-center gap-4 mb-4">
+                      <Avatar className="h-24 w-24 border-4 border-white shadow-lg group-hover:scale-105 transition-all duration-500 ease-out rounded-[1.5rem]">
                         <AvatarImage src={helper.profileImageUrl || undefined} />
-                        <AvatarFallback className="bg-primary/5 text-primary text-3xl font-black">
+                        <AvatarFallback className="bg-white/20 text-white text-2xl font-black">
                           {helper.firstName?.[0] || "U"}
                         </AvatarFallback>
                       </Avatar>
                       <div className="space-y-1">
-                        <h3 className="font-black text-2xl tracking-tight leading-tight">{helper.firstName} {helper.lastName}</h3>
-                        <p className="text-primary font-bold flex items-center justify-center gap-1.5 text-sm">
-                          <Briefcase className="h-4 w-4" /> 
-                          {helper.hourlyRate} EGP / hour
-                        </p>
+                        <h3 className="modern-card-title text-xl">{helper.firstName} {helper.lastName}</h3>
+                        <div className="flex items-center justify-center gap-1.5 text-white/90 text-sm font-bold">
+                          <Star className="h-3 w-3 fill-white" /> 4.9
+                        </div>
                       </div>
                     </div>
-                  </CardHeader>
-                  <CardContent className="px-0 flex-1 text-center">
-                    <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 mb-8 font-medium italic">
-                      "{helper.bio || "No biography provided. This helper is ready to assist you!"}"
+                    
+                    <p className="modern-card-text text-center">
+                      {helper.bio || "Ready to assist you with expertise and dedication!"}
                     </p>
-                    <div className="flex flex-wrap justify-center gap-2">
+                    
+                    <div className="flex flex-wrap justify-center gap-2 mb-4">
                       {helper.skills?.slice(0, 3).map(skill => (
-                        <Badge key={skill} variant="secondary" className="bg-primary/5 text-primary/80 border border-primary/10 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-lg">
+                        <span key={skill} className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white/20 text-white border border-white/30">
                           {skill}
-                        </Badge>
+                        </span>
                       ))}
                     </div>
-                  </CardContent>
-                  <CardFooter className="px-0 pb-2 pt-6">
-                    <BookingDialog helper={helper}>
-                      <Button className="w-full rounded-2xl h-14 font-black tracking-tight text-lg shadow-xl shadow-primary/10 transition-all active:scale-95 group-hover:-translate-y-1">
-                        {t('helpers.profile')} <ArrowRight className={`ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform ${isRtl ? 'rotate-180' : ''}`} />
-                      </Button>
-                    </BookingDialog>
-                  </CardFooter>
-                </Card>
+
+                    <div className="modern-card-bottom">
+                      <div className="text-white font-black">
+                        <span className="text-lg">{helper.hourlyRate}</span>
+                        <span className="text-xs ml-1">EGP/hr</span>
+                      </div>
+                      <BookingDialog helper={helper}>
+                        <button className="modern-card-button">
+                          {t('helpers.profile')} →
+                        </button>
+                      </BookingDialog>
+                    </div>
+                  </div>
+                </div>
               </motion.div>
             ))}
           </AnimatePresence>
