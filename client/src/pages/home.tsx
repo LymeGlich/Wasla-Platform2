@@ -15,8 +15,25 @@ export default function HomePage() {
     <div className="flex flex-col min-h-screen selection:bg-primary/20">
       {/* Hero Section */}
       <section className="relative pt-32 pb-40 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(161,242,201,0.15),rgba(255,255,255,0))] -z-10" />
-        <motion.div style={{ y: heroY }} className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-20 opacity-30 dark:opacity-10">
+        <svg className="absolute inset-0 w-full h-full -z-10" style={{ filter: 'url(#wasla-texture)' }}>
+          <filter id="wasla-texture">
+            <feTurbulence result="noise" numOctaves={3} baseFrequency="0.5" type="turbulence" />
+            <feSpecularLighting result="specular" lightingColor="#22a07e" specularExponent={20} specularConstant="0.9" surfaceScale={3} in="noise">
+              <fePointLight z={150} y={140} x={120} />
+            </feSpecularLighting>
+            <feComposite result="litNoise" operator="over" in2="SourceGraphic" in="specular" />
+            <feBlend mode="screen" in2="litNoise" in="SourceGraphic" />
+          </filter>
+          <rect width="100%" height="100%" fill="url(#wasla-gradient)" />
+          <defs>
+            <linearGradient id="wasla-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style={{ stopColor: '#f5f8f6', stopOpacity: 1 }} />
+              <stop offset="50%" style={{ stopColor: '#e8f5f2', stopOpacity: 1 }} />
+              <stop offset="100%" style={{ stopColor: '#f0faf8', stopOpacity: 1 }} />
+            </linearGradient>
+          </defs>
+        </svg>
+        <motion.div style={{ y: heroY }} className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-20 opacity-40 dark:opacity-20 pointer-events-none">
           <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-primary rounded-full blur-[120px] mix-blend-multiply filter animate-blob" />
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-300 rounded-full blur-[120px] mix-blend-multiply filter animate-blob animation-delay-2000" />
         </motion.div>
@@ -61,8 +78,26 @@ export default function HomePage() {
       </section>
 
       {/* Features */}
-      <section className="py-32 bg-secondary/30 relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 opacity-30">
+      <section className="py-32 relative overflow-hidden">
+        <svg className="absolute inset-0 w-full h-full -z-10" style={{ filter: 'url(#features-texture)' }}>
+          <filter id="features-texture">
+            <feTurbulence result="noise" numOctaves={3} baseFrequency="0.45" type="turbulence" />
+            <feSpecularLighting result="specular" lightingColor="#22a07e" specularExponent={18} specularConstant="0.7" surfaceScale={2.5} in="noise">
+              <fePointLight z={120} y={100} x={100} />
+            </feSpecularLighting>
+            <feComposite result="litNoise" operator="over" in2="SourceGraphic" in="specular" />
+            <feBlend mode="multiply" in2="litNoise" in="SourceGraphic" />
+          </filter>
+          <rect width="100%" height="100%" fill="url(#features-gradient)" />
+          <defs>
+            <linearGradient id="features-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style={{ stopColor: '#f0faf8', stopOpacity: 1 }} />
+              <stop offset="50%" style={{ stopColor: '#e3f2f0', stopOpacity: 1 }} />
+              <stop offset="100%" style={{ stopColor: '#eff8f7', stopOpacity: 1 }} />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div className="absolute inset-0 -z-10 opacity-25 pointer-events-none">
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[100px] animate-blob" />
           <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-emerald-500/20 rounded-full blur-[100px] animate-blob animation-delay-2000" />
           <div className="absolute top-[20%] right-[10%] w-[30%] h-[30%] bg-teal-500/10 rounded-full blur-[80px] animate-blob animation-delay-4000" />
@@ -130,7 +165,23 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="py-32 relative overflow-hidden">
-        <div className="absolute inset-0 bg-primary/5 -z-10" />
+        <svg className="absolute inset-0 w-full h-full -z-10" style={{ filter: 'url(#cta-texture)' }}>
+          <filter id="cta-texture">
+            <feTurbulence result="noise" numOctaves={3} baseFrequency="0.4" type="turbulence" />
+            <feSpecularLighting result="specular" lightingColor="#22a07e" specularExponent={22} specularConstant="1" surfaceScale={3.5} in="noise">
+              <fePointLight z={180} y={160} x={140} />
+            </feSpecularLighting>
+            <feComposite result="litNoise" operator="over" in2="SourceGraphic" in="specular" />
+            <feBlend mode="screen" in2="litNoise" in="SourceGraphic" />
+          </filter>
+          <rect width="100%" height="100%" fill="url(#cta-gradient)" />
+          <defs>
+            <linearGradient id="cta-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style={{ stopColor: '#f5f8f6', stopOpacity: 1 }} />
+              <stop offset="100%" style={{ stopColor: '#e8f5f2', stopOpacity: 1 }} />
+            </linearGradient>
+          </defs>
+        </svg>
         <motion.div style={{ scale: ctaScale }} className="container mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
