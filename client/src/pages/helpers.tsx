@@ -22,7 +22,7 @@ export default function HelpersPage() {
   ) || [];
 
   return (
-    <div className="min-h-screen bg-background/50 pb-20 pt-10">
+    <div className="min-h-screen pb-20 pt-10 bg-[#000000]">
       <div className="container mx-auto px-4 max-w-7xl">
         <header className="mb-16 text-center max-w-3xl mx-auto space-y-6">
           <motion.div
