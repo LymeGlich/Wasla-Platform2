@@ -2,8 +2,9 @@ import { useAuth } from "@/hooks/use-auth";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { User, LogOut, LayoutDashboard, Settings, Search, Languages } from "lucide-react";
+import { User, LogOut, LayoutDashboard, Settings, Search, Languages, Moon, Sun } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { useTheme } from "@/lib/theme";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,6 +17,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 export function Navbar() {
   const { user, logoutMutation } = useAuth();
   const { lang, setLang, t } = useI18n();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <header className="glass shadow-sm shadow-primary/5 sticky top-0 z-50">
@@ -41,6 +43,16 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-4">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            className="rounded-xl hover:bg-primary/5"
+            title={theme === 'light' ? 'Dark mode' : 'Light mode'}
+          >
+            {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+          </Button>
+
           <Button
             variant="ghost"
             size="icon"
