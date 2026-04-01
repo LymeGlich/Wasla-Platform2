@@ -17,9 +17,9 @@ export default function HomePage() {
       <section className="relative pt-32 pb-40 overflow-hidden">
         <svg className="absolute inset-0 w-full h-full -z-10" style={{ filter: 'url(#wasla-texture)' }}>
           <filter id="wasla-texture">
-            <feTurbulence result="noise" numOctaves={3} baseFrequency="0.5" type="turbulence" />
-            <feSpecularLighting result="specular" lightingColor="#22a07e" specularExponent={20} specularConstant="0.9" surfaceScale={3} in="noise">
-              <fePointLight z={150} y={140} x={120} />
+            <feTurbulence result="noise" numOctaves={3} baseFrequency="0.6" type="turbulence" />
+            <feSpecularLighting result="specular" lightingColor="#3dd4a7" specularExponent={20} specularConstant="0.85" surfaceScale={2.5} in="noise">
+              <fePointLight z={120} y={120} x={120} />
             </feSpecularLighting>
             <feComposite result="litNoise" operator="over" in2="SourceGraphic" in="specular" />
             <feBlend mode="screen" in2="litNoise" in="SourceGraphic" />
@@ -27,9 +27,9 @@ export default function HomePage() {
           <rect width="100%" height="100%" fill="url(#wasla-gradient)" />
           <defs>
             <linearGradient id="wasla-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" style={{ stopColor: '#f5f8f6', stopOpacity: 1 }} />
-              <stop offset="50%" style={{ stopColor: '#e8f5f2', stopOpacity: 1 }} />
-              <stop offset="100%" style={{ stopColor: '#f0faf8', stopOpacity: 1 }} />
+              <stop offset="0%" style={{ stopColor: '#0d2e26', stopOpacity: 1 }} />
+              <stop offset="50%" style={{ stopColor: '#1a5548', stopOpacity: 1 }} />
+              <stop offset="100%" style={{ stopColor: '#0f3a32', stopOpacity: 1 }} />
             </linearGradient>
           </defs>
         </svg>
@@ -81,19 +81,19 @@ export default function HomePage() {
       <section className="py-32 relative overflow-hidden">
         <svg className="absolute inset-0 w-full h-full -z-10" style={{ filter: 'url(#features-texture)' }}>
           <filter id="features-texture">
-            <feTurbulence result="noise" numOctaves={3} baseFrequency="0.45" type="turbulence" />
-            <feSpecularLighting result="specular" lightingColor="#22a07e" specularExponent={18} specularConstant="0.7" surfaceScale={2.5} in="noise">
-              <fePointLight z={120} y={100} x={100} />
+            <feTurbulence result="noise" numOctaves={3} baseFrequency="0.6" type="turbulence" />
+            <feSpecularLighting result="specular" lightingColor="#3dd4a7" specularExponent={20} specularConstant="0.8" surfaceScale={2} in="noise">
+              <fePointLight z={100} y={120} x={120} />
             </feSpecularLighting>
             <feComposite result="litNoise" operator="over" in2="SourceGraphic" in="specular" />
-            <feBlend mode="multiply" in2="litNoise" in="SourceGraphic" />
+            <feBlend mode="screen" in2="litNoise" in="SourceGraphic" />
           </filter>
           <rect width="100%" height="100%" fill="url(#features-gradient)" />
           <defs>
             <linearGradient id="features-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style={{ stopColor: '#f0faf8', stopOpacity: 1 }} />
-              <stop offset="50%" style={{ stopColor: '#e3f2f0', stopOpacity: 1 }} />
-              <stop offset="100%" style={{ stopColor: '#eff8f7', stopOpacity: 1 }} />
+              <stop offset="0%" style={{ stopColor: '#0e342d', stopOpacity: 1 }} />
+              <stop offset="50%" style={{ stopColor: '#1a5b50', stopOpacity: 1 }} />
+              <stop offset="100%" style={{ stopColor: '#114036', stopOpacity: 1 }} />
             </linearGradient>
           </defs>
         </svg>
@@ -167,9 +167,9 @@ export default function HomePage() {
       <section className="py-32 relative overflow-hidden">
         <svg className="absolute inset-0 w-full h-full -z-10" style={{ filter: 'url(#cta-texture)' }}>
           <filter id="cta-texture">
-            <feTurbulence result="noise" numOctaves={3} baseFrequency="0.4" type="turbulence" />
-            <feSpecularLighting result="specular" lightingColor="#22a07e" specularExponent={22} specularConstant="1" surfaceScale={3.5} in="noise">
-              <fePointLight z={180} y={160} x={140} />
+            <feTurbulence result="noise" numOctaves={3} baseFrequency="0.6" type="turbulence" />
+            <feSpecularLighting result="specular" lightingColor="#3dd4a7" specularExponent={20} specularConstant="0.85" surfaceScale={2.5} in="noise">
+              <fePointLight z={120} y={120} x={120} />
             </feSpecularLighting>
             <feComposite result="litNoise" operator="over" in2="SourceGraphic" in="specular" />
             <feBlend mode="screen" in2="litNoise" in="SourceGraphic" />
@@ -177,8 +177,8 @@ export default function HomePage() {
           <rect width="100%" height="100%" fill="url(#cta-gradient)" />
           <defs>
             <linearGradient id="cta-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style={{ stopColor: '#f5f8f6', stopOpacity: 1 }} />
-              <stop offset="100%" style={{ stopColor: '#e8f5f2', stopOpacity: 1 }} />
+              <stop offset="0%" style={{ stopColor: '#0d2e26', stopOpacity: 1 }} />
+              <stop offset="100%" style={{ stopColor: '#1a5548', stopOpacity: 1 }} />
             </linearGradient>
           </defs>
         </svg>
