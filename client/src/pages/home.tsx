@@ -1,21 +1,25 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Globe, Shield, Zap } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
 
 export default function HomePage() {
   const { t, isRtl } = useI18n();
+  const { scrollYProgress } = useScroll({ offset: ["start 0.3", "end 0.7"] });
+  const heroY = useTransform(scrollYProgress, [0, 0.2], [0, 50]);
+  const featuresY = useTransform(scrollYProgress, [0.2, 0.5], [60, -60]);
+  const ctaScale = useTransform(scrollYProgress, [0.7, 1], [0.85, 1]);
 
   return (
     <div className="flex flex-col min-h-screen selection:bg-primary/20">
       {/* Hero Section */}
       <section className="relative pt-32 pb-40 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(161,242,201,0.15),rgba(255,255,255,0))] -z-10" />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-20 opacity-30 dark:opacity-10">
+        <motion.div style={{ y: heroY }} className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-20 opacity-30 dark:opacity-10">
           <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-primary rounded-full blur-[120px] mix-blend-multiply filter animate-blob" />
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-300 rounded-full blur-[120px] mix-blend-multiply filter animate-blob animation-delay-2000" />
-        </div>
+        </motion.div>
         
         <div className="container mx-auto px-4 text-center">
           <motion.div
@@ -69,7 +73,7 @@ export default function HomePage() {
             <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-medium">{t('features.subtitle')}</p>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
+          <motion.div style={{ y: featuresY }} className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
             <motion.div 
               whileHover={{ y: -10 }}
               className="p-10 rounded-[2.5rem] depth-layer-1 hover:depth-layer-2 transition-all duration-500"
@@ -102,14 +106,14 @@ export default function HomePage() {
               <h3 className="text-2xl font-black mb-4">{t('features.instant.title')}</h3>
               <p className="text-muted-foreground text-lg leading-relaxed">{t('features.instant.desc')}</p>
             </motion.div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* CTA */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-primary/5 -z-10" />
-        <div className="container mx-auto px-4 text-center">
+        <motion.div style={{ scale: ctaScale }} className="container mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -124,7 +128,7 @@ export default function HomePage() {
               <Link href="/api/login">{t('cta.button')}</Link>
             </Button>
           </motion.div>
-        </div>
+        </motion.div>
       </section>
     </div>
   );
