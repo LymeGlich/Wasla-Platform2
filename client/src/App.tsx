@@ -27,7 +27,7 @@ function Router() {
           <Route component={NotFound} />
         </Switch>
       </main>
-      <footer className="bg-card border-t border-border py-12">
+      <footer className="border-t border-border py-12 bg-[#040505]">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex flex-col items-center md:items-start gap-4">
