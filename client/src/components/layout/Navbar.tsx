@@ -15,7 +15,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export function Navbar() {
-  const { user, logoutMutation } = useAuth();
+  const { user, logout } = useAuth();
   const { lang, setLang, t } = useI18n();
   const { theme, toggleTheme } = useTheme();
 
@@ -97,7 +97,7 @@ export function Navbar() {
                 <DropdownMenuSeparator className="bg-border/40" />
                 <DropdownMenuItem 
                   className="rounded-xl h-11 cursor-pointer focus:bg-destructive/5 focus:text-destructive font-bold text-destructive gap-3"
-                  onClick={() => logoutMutation.mutate()}
+                  onClick={() => logout()}
                 >
                   <LogOut className="h-4 w-4" /> {t('nav.logout')}
                 </DropdownMenuItem>
