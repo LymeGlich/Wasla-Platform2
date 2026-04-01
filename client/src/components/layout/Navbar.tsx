@@ -20,7 +20,7 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <header className="glass shadow-sm shadow-primary/5 sticky top-0 z-50">
+    <header className="glass shadow-sm shadow-primary/5 sticky top-0 z-50 bg-[#000000fc]">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center text-primary-foreground shadow-lg shadow-primary/20 group-hover:rotate-6 transition-transform">
