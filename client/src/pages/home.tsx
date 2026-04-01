@@ -74,38 +74,56 @@ export default function HomePage() {
           </div>
           
           <motion.div style={{ y: featuresY }} className="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
-            <motion.div 
-              whileHover={{ y: -10 }}
-              className="p-10 rounded-[2.5rem] depth-layer-1 hover:depth-layer-2 transition-all duration-500"
-            >
-              <div className="h-16 w-16 rounded-3xl bg-primary/10 text-primary flex items-center justify-center mb-8 shadow-inner">
-                <Shield className="h-8 w-8" />
+            {/* Card 1 - Verified */}
+            <div className="modern-card h-72 group">
+              <div className="modern-card-glass" />
+              <div className="modern-card-logo">
+                <div className="modern-card-circle" style={{ width: '140px' }} />
+                <div className="modern-card-circle" style={{ width: '110px', right: '10px', top: '10px' }} />
+                <div className="modern-card-circle" style={{ width: '80px', right: '17px', top: '17px' }} />
               </div>
-              <h3 className="text-2xl font-black mb-4">{t('features.verified.title')}</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">{t('features.verified.desc')}</p>
-            </motion.div>
+              <div className="modern-card-content">
+                <div className="h-14 w-14 rounded-3xl bg-white/20 text-white flex items-center justify-center mb-4 shadow-inner">
+                  <Shield className="h-7 w-7" />
+                </div>
+                <h3 className="modern-card-title text-lg">{t('features.verified.title')}</h3>
+                <p className="modern-card-text">{t('features.verified.desc')}</p>
+              </div>
+            </div>
             
-            <motion.div 
-              whileHover={{ y: -10 }}
-              className="p-10 rounded-[2.5rem] depth-layer-1 hover:depth-layer-2 transition-all duration-500"
-            >
-              <div className="h-16 w-16 rounded-3xl bg-blue-500/10 text-blue-500 flex items-center justify-center mb-8 shadow-inner">
-                <Globe className="h-8 w-8" />
+            {/* Card 2 - Localized */}
+            <div className="modern-card h-72 group">
+              <div className="modern-card-glass" />
+              <div className="modern-card-logo">
+                <div className="modern-card-circle" style={{ width: '140px' }} />
+                <div className="modern-card-circle" style={{ width: '110px', right: '10px', top: '10px' }} />
+                <div className="modern-card-circle" style={{ width: '80px', right: '17px', top: '17px' }} />
               </div>
-              <h3 className="text-2xl font-black mb-4">{t('features.localized.title')}</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">{t('features.localized.desc')}</p>
-            </motion.div>
+              <div className="modern-card-content">
+                <div className="h-14 w-14 rounded-3xl bg-white/20 text-white flex items-center justify-center mb-4 shadow-inner">
+                  <Globe className="h-7 w-7" />
+                </div>
+                <h3 className="modern-card-title text-lg">{t('features.localized.title')}</h3>
+                <p className="modern-card-text">{t('features.localized.desc')}</p>
+              </div>
+            </div>
             
-            <motion.div 
-              whileHover={{ y: -10 }}
-              className="p-10 rounded-[2.5rem] depth-layer-1 hover:depth-layer-2 transition-all duration-500"
-            >
-              <div className="h-16 w-16 rounded-3xl bg-amber-500/10 text-amber-500 flex items-center justify-center mb-8 shadow-inner">
-                <Zap className="h-8 w-8" />
+            {/* Card 3 - Instant */}
+            <div className="modern-card h-72 group">
+              <div className="modern-card-glass" />
+              <div className="modern-card-logo">
+                <div className="modern-card-circle" style={{ width: '140px' }} />
+                <div className="modern-card-circle" style={{ width: '110px', right: '10px', top: '10px' }} />
+                <div className="modern-card-circle" style={{ width: '80px', right: '17px', top: '17px' }} />
               </div>
-              <h3 className="text-2xl font-black mb-4">{t('features.instant.title')}</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">{t('features.instant.desc')}</p>
-            </motion.div>
+              <div className="modern-card-content">
+                <div className="h-14 w-14 rounded-3xl bg-white/20 text-white flex items-center justify-center mb-4 shadow-inner">
+                  <Zap className="h-7 w-7" />
+                </div>
+                <h3 className="modern-card-title text-lg">{t('features.instant.title')}</h3>
+                <p className="modern-card-text">{t('features.instant.desc')}</p>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
