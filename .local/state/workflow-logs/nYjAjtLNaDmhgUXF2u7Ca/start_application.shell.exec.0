@@ -1,0 +1,65 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K7:34:16 PM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+7:34:23 PM [express] GET /api/auth/user 401 in 2ms :: {"message":"Unauthorized"}
+7:34:41 PM [express] GET /api/auth/user 401 in 1ms :: {"message":"Unauthorized"}
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m7:36:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.tsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m7:37:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+7:37:21 PM [express] GET /api/users/helpers 304 in 18ms :: [{"id":"55109011","email":"ronaldoamy9@gmail.com","firstName":"lymon\\","lastName":null,"profileImageUrl":"https://pin.it/5pDqApRWD","userType":"helper","isVerified":false,"bio":"doing math","skills":["math"],"hourlyRate":15,"createdAt":"2026-03-01T04:42:52.894Z","updatedAt":"2026-03-24T09:30:11.607Z"}]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m7:37:42 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/helpers.tsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m7:38:23 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/lib/theme.tsx, /src/index.css[22m
+[2m7:38:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [33mhmr invalidate [39m[2m/src/lib/theme.tsx[22m Could not Fast Refresh ("useTheme" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2m7:38:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/components/layout/Navbar.tsx[22m

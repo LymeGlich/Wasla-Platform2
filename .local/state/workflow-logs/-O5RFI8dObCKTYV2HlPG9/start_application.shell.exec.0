@@ -1,0 +1,97 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K7:43:41 PM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+7:43:49 PM [express] GET /api/auth/user 304 in 10ms :: {"id":"55109011","email":"ronaldoamy9@gmail.com","firstName":"lymon\\","lastName":null,"profileImageUrl":"https://pin.it/5pDqApRWD","userType":"helper","isVerified":false,"bio":"doing math","skills":["math"],"hourlyRate":15,"createdAt":"2026-03-01T04:42:52.894Z","updatedAt":"2026-04-01T19:40:25.509Z"}
+7:45:48 PM [express] GET /api/bookings 304 in 66ms :: []
+7:46:15 PM [express] PUT /api/users/profile 200 in 30ms :: {"id":"55109011","email":"ronaldoamy9@gmail.com","firstName":"lymon","lastName":"des","profileImageUrl":"https://pin.it/5pDqApRWD","userType":"helper","isVerified":false,"bio":"doing math","skills":["math"],"hourlyRate":15,"createdAt":"2026-03-01T04:42:52.894Z","updatedAt":"2026-04-01T19:40:25.509Z"}
+7:46:16 PM [express] GET /api/auth/user 200 in 7ms :: {"id":"55109011","email":"ronaldoamy9@gmail.com","firstName":"lymon","lastName":"des","profileImageUrl":"https://pin.it/5pDqApRWD","userType":"helper","isVerified":false,"bio":"doing math","skills":["math"],"hourlyRate":15,"createdAt":"2026-03-01T04:42:52.894Z","updatedAt":"2026-04-01T19:40:25.509Z"}
+7:47:49 PM [express] GET /api/auth/user 304 in 15ms :: {"id":"55109011","email":"ronaldoamy9@gmail.com","firstName":"lymon","lastName":"des","profileImageUrl":"https://pin.it/5pDqApRWD","userType":"helper","isVerified":false,"bio":"doing math","skills":["math"],"hourlyRate":15,"createdAt":"2026-03-01T04:42:52.894Z","updatedAt":"2026-04-01T19:40:25.509Z"}
+7:49:04 PM [express] PUT /api/users/profile 200 in 26ms :: {"id":"55109011","email":"ronaldoamy9@gmail.com","firstName":"lymon","lastName":"des","profileImageUrl":"https://avatars.hsoubcdn.com/3515fe3387192dd7db065dca409f59ac?s=256","userType":"helper","isVerified":false,"bio":"doing math","skills":["math"],"hourlyRate":15,"createdAt":"2026-03-01T04:42:52.894Z","updatedAt":"2026-04-01T19:40:25.509Z"}
+7:49:04 PM [express] GET /api/auth/user 200 in 6ms :: {"id":"55109011","email":"ronaldoamy9@gmail.com","firstName":"lymon","lastName":"des","profileImageUrl":"https://avatars.hsoubcdn.com/3515fe3387192dd7db065dca409f59ac?s=256","userType":"helper","isVerified":false,"bio":"doing math","skills":["math"],"hourlyRate":15,"createdAt":"2026-03-01T04:42:52.894Z","updatedAt":"2026-04-01T19:40:25.509Z"}
+7:49:17 PM [express] GET /api/users/helpers 200 in 25ms :: [{"id":"55109011","email":"ronaldoamy9@gmail.com","firstName":"lymon","lastName":"des","profileImageUrl":"https://avatars.hsoubcdn.com/3515fe3387192dd7db065dca409f59ac?s=256","userType":"helper","isVerified":false,"bio":"doing math","skills":["math"],"hourlyRate":15,"createdAt":"2026-03-01T04:42:52.894Z","updatedAt":"2026-04-01T19:40:25.509Z"}]
+7:49:27 PM [express] GET /api/bookings 304 in 22ms :: []
+
+[31mCould not open Navbar.tsx in the editor.[39m
+[31mThe editor process exited with an error: spawn vi ENOENT ('vi' command does not exist in 'PATH').[39m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m7:50:27 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.tsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m7:50:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/layout/Navbar.tsx, /src/index.css[22m [33m(x2)[39m

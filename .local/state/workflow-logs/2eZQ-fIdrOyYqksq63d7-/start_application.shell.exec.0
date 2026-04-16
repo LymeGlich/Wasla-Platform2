@@ -1,0 +1,113 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K7:38:27 PM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+7:38:36 PM [express] GET /api/auth/user 401 in 2ms :: {"message":"Unauthorized"}
+7:39:09 PM [express] GET /api/users/helpers 304 in 13ms :: [{"id":"55109011","email":"ronaldoamy9@gmail.com","firstName":"lymon\\","lastName":null,"profileImageUrl":"https://pin.it/5pDqApRWD","userType":"helper","isVerified":false,"bio":"doing math","skills":["math"],"hourlyRate":15,"createdAt":"2026-03-01T04:42:52.894Z","updatedAt":"2026-03-24T09:30:11.607Z"}]
+7:39:14 PM [express] GET /api/login 302 in 405ms
+7:39:20 PM [express] GET /api/auth/user 401 in 5ms :: {"message":"Unauthorized"}
+7:39:20 PM [express] GET /api/login 302 in 5ms
+7:39:23 PM [express] GET /api/auth/user 401 in 5ms :: {"message":"Unauthorized"}
+7:39:23 PM [express] GET /api/login 302 in 6ms
+7:39:26 PM [express] GET /api/auth/user 401 in 5ms :: {"message":"Unauthorized"}
+7:39:26 PM [express] GET /api/login 302 in 4ms
+7:40:14 PM [express] GET /api/auth/user 401 in 15ms :: {"message":"Unauthorized"}
+7:40:14 PM [express] GET /api/login 302 in 7ms
+7:40:25 PM [express] GET /api/callback 302 in 333ms
+7:40:29 PM [express] GET /api/auth/user 200 in 6ms :: {"id":"55109011","email":"ronaldoamy9@gmail.com","firstName":"lymon\\","lastName":null,"profileImageUrl":"https://pin.it/5pDqApRWD","userType":"helper","isVerified":false,"bio":"doing math","skills":["math"],"hourlyRate":15,"createdAt":"2026-03-01T04:42:52.894Z","updatedAt":"2026-04-01T19:40:25.509Z"}
+7:40:49 PM [express] GET /api/bookings 200 in 24ms :: []
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m7:42:53 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m7:42:54 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: [postcss] Unexpected '/'. Escaping special characters with \ may help.[39m
+  Plugin: [35mvite:css[39m
+  File: [36m/home/runner/workspace/client/src/index.css[39m:undefined:NaN
+      at Root._error (/home/runner/workspace/node_modules/postcss-selector-parser/dist/parser.js:131:16)
+      at Root.error (/home/runner/workspace/node_modules/postcss-selector-parser/dist/selectors/root.js:30:19)
+      at Parser.error (/home/runner/workspace/node_modules/postcss-selector-parser/dist/parser.js:598:21)
+      at Parser.unexpected (/home/runner/workspace/node_modules/postcss-selector-parser/dist/parser.js:612:17)
+      at Parser.combinator (/home/runner/workspace/node_modules/postcss-selector-parser/dist/parser.js:526:12)
+      at Parser.parse (/home/runner/workspace/node_modules/postcss-selector-parser/dist/parser.js:900:14)
+      at Parser.parentheses (/home/runner/workspace/node_modules/postcss-selector-parser/dist/parser.js:666:16)
+      at Parser.parse (/home/runner/workspace/node_modules/postcss-selector-parser/dist/parser.js:870:14)
+      at Parser.loop (/home/runner/workspace/node_modules/postcss-selector-parser/dist/parser.js:856:12)
+      at new Parser (/home/runner/workspace/node_modules/postcss-selector-parser/dist/parser.js:124:10)
+      at Processor._root (/home/runner/workspace/node_modules/postcss-selector-parser/dist/processor.js:40:18)
+      at Processor._runSync (/home/runner/workspace/node_modules/postcss-selector-parser/dist/processor.js:78:21)
+      at Processor.transformSync (/home/runner/workspace/node_modules/postcss-selector-parser/dist/processor.js:140:17)
+      at getClasses (/home/runner/workspace/node_modules/tailwindcss/lib/lib/setupContextUtils.js:202:19)
+      at extractCandidates (/home/runner/workspace/node_modules/tailwindcss/lib/lib/setupContextUtils.js:231:31)
+      at /home/runner/workspace/node_modules/tailwindcss/lib/lib/setupContextUtils.js:251:62
+      at Array.flatMap (<anonymous>)
+      at withIdentifiers (/home/runner/workspace/node_modules/tailwindcss/lib/lib/setupContextUtils.js:249:32)
+      at addUtilities (/home/runner/workspace/node_modules/tailwindcss/lib/lib/setupContextUtils.js:411:44)
+      at /home/runner/workspace/node_modules/tailwindcss/lib/lib/setupContextUtils.js:723:21
+      at registerPlugins (/home/runner/workspace/node_modules/tailwindcss/lib/lib/setupContextUtils.js:815:61)
+      at createContext (/home/runner/workspace/node_modules/tailwindcss/lib/lib/setupContextUtils.js:1221:5)
+      at getContext (/home/runner/workspace/node_modules/tailwindcss/lib/lib/setupContextUtils.js:1278:19)
+      at /home/runner/workspace/node_modules/tailwindcss/lib/lib/setupTrackingContext.js:118:81
+      at /home/runner/workspace/node_modules/tailwindcss/lib/processTailwindFeatures.js:46:11
+      at plugins (/home/runner/workspace/node_modules/tailwindcss/lib/plugin.js:38:69)
+      at LazyResult.runOnRoot (/home/runner/workspace/node_modules/postcss/lib/lazy-result.js:361:16)
+      at LazyResult.runAsync (/home/runner/workspace/node_modules/postcss/lib/lazy-result.js:290:26)
+      at async runPostCSS (/home/runner/workspace/node_modules/vite/dist/node/chunks/config.js:30144:19)
+      at async compilePostCSS (/home/runner/workspace/node_modules/vite/dist/node/chunks/config.js:30128:6)
+      at async compileCSS (/home/runner/workspace/node_modules/vite/dist/node/chunks/config.js:30058:26)
+      at async TransformPluginContext.handler (/home/runner/workspace/node_modules/vite/dist/node/chunks/config.js:29591:54)
+      at async EnvironmentPluginContainer.transform (/home/runner/workspace/node_modules/vite/dist/node/chunks/config.js:28796:14)
+      at async loadAndTransform (/home/runner/workspace/node_modules/vite/dist/node/chunks/config.js:22669:26)
+      at async viteTransformMiddleware (/home/runner/workspace/node_modules/vite/dist/node/chunks/config.js:24541:20)
+[1G[0K⠙[1G[0K
